@@ -48,13 +48,13 @@ Le contrôle de référencement se relance sur le site en ligne en lui donnant s
 
 ## Aperçu statique
 
-`scripts/exporter-apercu.php` écrit une copie figée de l'accueil, utilisable sans PHP (par exemple sur GitHub Pages pour une relecture) :
+Le dossier `docs/` contient une copie figée de l'accueil, sans PHP, publiée avec GitHub Pages à l'adresse https://flaviencantinotti.github.io/madlyfactory/ pour la relecture. Elle est marquée « ne pas indexer » et le formulaire de devis n'y envoie rien.
+
+Pour la régénérer après une modification, avec le site local démarré :
 
 ```powershell
-php scripts/exporter-apercu.php <dossier-de-sortie> http://localhost/madly-factory <adresse-publique>
+php scripts/exporter-apercu.php docs http://localhost/madly-factory https://flaviencantinotti.github.io/madlyfactory
 ```
-
-Le formulaire de devis n'envoie rien dans cette copie.
 
 ## Mise en ligne
 
