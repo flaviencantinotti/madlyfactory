@@ -1,0 +1,21 @@
+# WordPress et extensions tierces
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/wp-content/*
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/madly-contenu/
+!/wp-content/mu-plugins/
+/wp-content/mu-plugins/*
+!/wp-content/mu-plugins/madly-socle.php
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/madly-theme/
+
+# Secrets et données
+.env
+.env.*
+*.sql
+*.zip
+*.log

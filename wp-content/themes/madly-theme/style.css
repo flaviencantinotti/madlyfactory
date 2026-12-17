@@ -1,0 +1,571 @@
+/*
+Theme Name: Madly Factory
+Description: Thème enfant de Hello Elementor. Charte noyer, lin et sauge, polices hébergées, accueil en feuilles qui se superposent, mise en forme des contenus de l'extension Madly Contenu.
+Template: hello-elementor
+Version: 0.2.0
+Requires PHP: 8.0
+Author: Madly Factory
+Text Domain: madly-theme
+*/
+
+/* Polices hébergées sur le site : aucune requête vers un service tiers. */
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/jost-latin-600-normal.woff2) format("woff2")}
+
+/* Couleurs, polices et rythme : tout se change ici. */
+:root{
+  --noyer:#5C3D27; --lin:#F3EDE4; --sauge:#8C9A80; --sauge-f:#5E6B55; --encre:#2B211A; --nuit:#1b1410;
+  --lin-2:#EAE1D3; --lin-3:#DDD1BF; --papier:#FAF7F1; --trait:#cdbba2;
+  --titre:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --texte:"Jost","Segoe UI",system-ui,sans-serif;
+  --r:38px;                                   /* arrondi des feuilles */
+  --mx:clamp(20px,4.2vw,68px);                /* marge latérale, la même partout */
+  --sec:clamp(88px,12vw,190px);               /* hauteur d'une section, haut et bas */
+  --s-titre:clamp(44px,6vw,92px);             /* entre un grand titre de section et son contenu */
+  --s-bloc:clamp(34px,4vw,56px);              /* entre deux blocs empilés dans une même section */
+  --s-ligne:clamp(22px,2.6vw,36px);           /* au-dessus et au-dessous d'une ligne de liste (options, villes, questions) */
+  --s-ligne-q:clamp(18px,1.9vw,24px);         /* au-dessus et au-dessous d'une question, plus serré que les autres listes */
+  --s-texte:clamp(20px,2vw,28px);             /* entre un titre et le texte qui le suit */
+  --scene-haut:calc(var(--entete) + 24px);    /* haut d'une scène épinglée, sous l'en-tête */
+  --scene-bas:44px;                           /* bas d'une scène épinglée */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --fh:560px;                               /* hauteur du pied de page */
+  --entete:84px;
+}
+
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--lin);color:var(--encre);font:400 17px/1.65 var(--texte);overflow-x:clip}
+body.mt-accueil{background:var(--nuit);color:var(--lin)}
+h1,h2,h3,h4{font-family:var(--titre);font-weight:500;color:var(--noyer);line-height:1.05;margin:0 0 .4em}
+p{margin:0 0 1em}
+a{color:inherit}
+a:is(:hover,:active){color:inherit}
+img{max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--sauge);outline-offset:4px}
+body:not(.mt-accueil) main{padding-top:var(--entete)}
+
+/* ---------------------------------------------------------------------------
+   Boutons : une seule famille, trois tailles, trois habillages.
+   Le bouton ne bouge jamais : au survol, sa teinte s'approfondit depuis la pastille et la flèche avance de quelques pixels.
+   Classes : « mt-btn », avec au choix « mt-btn--noyer », « mt-btn--contour » (+ « mt-btn--sur-clair »),
+   « mt-btn--petit » ou « mt-btn--grand ». Dans Elementor : ajouter ces classes au widget Bouton.
+   --------------------------------------------------------------------------- */
+.mt-btn{--bg:var(--lin);--tx:var(--noyer);--bd:var(--bg);--chip:var(--noyer);--chip-tx:var(--lin);--bal:var(--lin-3);--bal-tx:var(--noyer);--bd-h:var(--lin-3);
+  --pad:5px;--puce:36px;--gap:18px;--pl:24px;--fs:15px;--cx:calc(var(--pad) + var(--puce) / 2)}
+.mt-btn--noyer{--bg:var(--noyer);--tx:var(--lin);--chip:var(--lin);--chip-tx:var(--noyer);--bal:#2d1f15;--bal-tx:var(--lin);--bd-h:#2d1f15}
+.mt-btn--contour{--bg:transparent;--bd:rgba(243,237,228,.5);--tx:var(--lin);--chip:var(--lin);--chip-tx:var(--noyer);--bal:rgba(243,237,228,.13);--bal-tx:var(--lin);--bd-h:var(--lin)}
+.mt-btn--contour.mt-btn--sur-clair{--bd:rgba(92,61,39,.4);--tx:var(--noyer);--chip:var(--noyer);--chip-tx:var(--lin);--bal:rgba(92,61,39,.08);--bal-tx:var(--noyer);--bd-h:var(--noyer)}
+.mt-btn--petit{--pad:4px;--puce:28px;--gap:14px;--pl:18px;--fs:13.5px}
+.mt-btn--grand{--puce:40px;--pl:26px;--fs:15.5px}
+
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button){
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;box-sizing:border-box;
+  min-height:calc(var(--puce) + 2 * var(--pad));padding:0 calc(var(--pad) + var(--puce) + var(--gap)) 0 var(--pl);
+  border:1px solid var(--bd);border-radius:999px;background:var(--bg);color:var(--tx);
+  font:500 var(--fs)/1 var(--texte);letter-spacing:.02em;text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:color .7s var(--ease),border-color .7s var(--ease),opacity .3s;-webkit-appearance:none;appearance:none}
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button)::before{
+  content:"";position:absolute;z-index:-1;inset:-1px;background:var(--bal);
+  clip-path:circle(0 at calc(100% - var(--cx)) 50%);transition:clip-path .9s var(--ease)}
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button)::after{
+  content:"";position:absolute;z-index:1;right:var(--pad);top:50%;width:var(--puce);height:var(--puce);translate:0 -50%;
+  border-radius:50%;background:var(--chip);transition:background .5s var(--ease)}
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button) :is(.mt-btn__t,.elementor-button-text)::after{
+  content:"";position:absolute;z-index:2;right:calc(var(--pad) + var(--puce) * .29);top:50%;width:calc(var(--puce) * .42);height:calc(var(--puce) * .42);translate:0 -50%;
+  background:var(--chip-tx);transition:translate .7s var(--ease);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat}
+/* Survol : la teinte s'approfondit à peine, la flèche glisse de quelques pixels dans sa pastille. Rien d'autre ne change. */
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button):is(:hover,:focus-visible){color:var(--bal-tx);border-color:var(--bd-h)}
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button):is(:hover,:focus-visible)::before{clip-path:circle(150% at calc(100% - var(--cx)) 50%)}
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button):is(:hover,:focus-visible) :is(.mt-btn__t,.elementor-button-text)::after{translate:calc(var(--puce) * .1) -50%}
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button):focus-visible{outline:2px solid var(--sauge);outline-offset:4px}
+:is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button):active{opacity:.9}
+/* Accueil : à l'arrivée, un seul bouton « Demander un devis », celui de l'ouverture. Celui de l'en-tête apparaît quand l'ouverture passe sous les feuilles (accueil.js ajoute « cta » à l'en-tête). Il garde sa place pour que rien ne bouge. */
+body.mt-cta-solo .mt-tete > a.mt-btn{opacity:0;visibility:hidden;translate:0 -8px;transition:color .7s var(--ease),border-color .7s var(--ease),opacity .5s var(--ease),translate .5s var(--ease),visibility 0s linear .5s}
+body.mt-cta-solo .mt-tete.cta > a.mt-btn{opacity:1;visibility:visible;translate:0 0;transition:color .7s var(--ease),border-color .7s var(--ease),opacity .5s var(--ease),translate .5s var(--ease),visibility 0s}
+@media (prefers-reduced-motion:reduce){body.mt-cta-solo .mt-tete > a.mt-btn,body.mt-cta-solo .mt-tete.cta > a.mt-btn{transition:none;translate:0 0}}
+.mt-btn .court{display:none}
+.elementor-widget-button.mt-btn{width:auto;flex:0 0 auto}
+
+/* ---------------------------------------------------------------------------
+   Rideau d'ouverture, en-tête, barre de progression
+   --------------------------------------------------------------------------- */
+.mt-rideau{position:fixed;inset:0;z-index:400;display:none;pointer-events:none}
+html.js .mt-rideau{display:block}
+.mt-rideau i{position:absolute;top:0;bottom:0;width:50.2%;transition:transform 1.5s cubic-bezier(.75,0,.2,1) .2s;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,0) 22%,rgba(255,255,255,.07) 50%,rgba(0,0,0,0) 78%,rgba(0,0,0,.34)),
+    repeating-linear-gradient(90deg,#6a4630 0 46px,#573822 46px 92px)}
+.mt-rideau .g{left:0}.mt-rideau .d{right:0}
+.mt-rideau img{position:absolute;left:50%;top:50%;width:min(220px,40vw);translate:-50% -50%;transition:opacity .5s .05s}
+html.mt-ouvert .mt-rideau .g{transform:translateX(-102%)}
+html.mt-ouvert .mt-rideau .d{transform:translateX(102%)}
+html.mt-ouvert .mt-rideau img{opacity:0}
+html.mt-fini .mt-rideau{display:none}
+
+.mt-tete{position:fixed;top:0;left:0;right:0;z-index:80;height:var(--entete);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:30px;padding:0 var(--mx);color:var(--lin);transition:background .5s}
+.admin-bar .mt-tete{top:32px}
+@media (max-width:782px){.admin-bar .mt-tete{top:46px}}
+.mt-tete.fond{background:rgba(27,20,16,.95)}
+.mt-tete__logo img{height:62px;width:auto;display:block}
+.mt-tete nav{display:flex;justify-content:center}
+.mt-menu{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:14.5px;letter-spacing:.03em}
+/* Le thème parent passe les liens en bleu au survol : ici la couleur ne change jamais, seuls les voisins s'effacent et un filet se trace. */
+.mt-menu a,.mt-menu a:is(:hover,:focus,:active,:visited){color:var(--lin)}
+.mt-menu a{text-decoration:none;position:relative;padding:6px 0;transition:opacity .5s var(--ease)}
+.mt-menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.mt-menu:hover a{opacity:.5}
+.mt-menu a:is(:hover,:focus-visible){opacity:1}
+.mt-menu a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+.mt-tete__logo:is(:hover,:focus,:active){color:inherit}
+.mt-progres{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--sauge);transform:scaleX(0);transform-origin:left}
+
+/* ---------------------------------------------------------------------------
+   Accueil : mise à plat des réglages par défaut d'Elementor, puis les sections
+   --------------------------------------------------------------------------- */
+body.mt-accueil main#content{position:relative;z-index:2;margin-bottom:var(--fh);background:var(--nuit)}
+body.mt-accueil .elementor .e-con{padding:0;gap:0}
+body.mt-accueil .elementor .elementor-widget{margin:0}
+body.mt-accueil .elementor .elementor-heading-title{font-family:var(--titre);font-weight:500;color:inherit;line-height:.96;letter-spacing:-.015em;margin:0;padding:0}
+body.mt-accueil .elementor .elementor-widget-text-editor{font-family:var(--texte);font-size:17px;line-height:1.65;color:inherit}
+body.mt-accueil .elementor .elementor-widget-text-editor p{margin:0}
+body.mt-accueil .elementor .elementor-widget-text-editor p + p{margin-top:1em}
+body.mt-accueil .elementor figure{margin:0}
+body.mt-accueil .elementor .widget-image-caption{margin:0;text-align:left}
+
+/* Titres découpés en mots (classe « mt-mots » sur le widget Titre) : ils se lèvent quand ils entrent à l'écran. */
+.mt-mot{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.16em;margin-bottom:-.16em}
+.mt-mot-i{display:inline-block}
+html.js .mt-mots:not(.mt-voit) .mt-mot-i{transform:translateY(108%)}
+html.js .mt-mots.mt-voit .mt-mot-i{transform:none;transition:transform 1.05s var(--ease);transition-delay:calc(var(--i) * 60ms)}
+
+/* Photo d'ouverture : elle reste fixe pendant que les feuilles montent par-dessus. */
+body.mt-accueil .elementor .e-con.mt-hero{position:sticky;top:0;display:block;height:100vh;min-height:640px;overflow:hidden;z-index:1;color:var(--lin);background:var(--nuit);--hp:0}
+body.mt-accueil .elementor .e-con.mt-hero::before{content:"";position:absolute;z-index:1;inset:0;width:auto;height:auto;border:0;pointer-events:none;transition:none;
+  background:linear-gradient(180deg,rgba(27,20,16,.62) 0%,rgba(27,20,16,.24) 38%,rgba(27,20,16,.82) 100%);opacity:calc(.82 + var(--hp) * .18)}
+body.mt-accueil .elementor .e-con.mt-hero::after{content:"";position:absolute;z-index:3;left:50%;bottom:0;width:1px;height:46px;background:linear-gradient(var(--lin),transparent);
+  transform-origin:top;animation:mt-signe 2.2s ease-in-out infinite;opacity:calc(1 - var(--hp) * 3)}
+@keyframes mt-signe{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+body.mt-accueil .elementor .elementor-element.mt-hero__fond{position:absolute;z-index:0;inset:-6% 0;width:auto;translate:0 calc(var(--hp) * 9vh)}
+.mt-hero__fond img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;scale:calc(1.04 + var(--hp) * .2)}
+/* Grand écran : la photo de la borne occupe la droite de l'ouverture et se fond dans le brun à gauche,
+   où se trouve le texte. Ainsi elle se voit en entier dès l'arrivée, sans être recouverte par le titre. */
+@media (min-width:900px){
+  body.mt-accueil .elementor .elementor-element.mt-hero__fond{left:auto;right:0;width:68%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 16%,#000 38%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 16%,#000 38%)}
+  .mt-hero__fond img{object-position:50% 34%}
+  body.mt-accueil .elementor .e-con.mt-hero::before{background:linear-gradient(180deg,rgba(27,20,16,.55) 0%,rgba(27,20,16,0) 26%,rgba(27,20,16,0) 70%,rgba(27,20,16,.5) 100%)}
+}
+body.mt-accueil .elementor .elementor-element.mt-hero__photo{position:absolute;z-index:2;right:var(--mx);top:24vh;width:clamp(140px,15vw,230px);rotate:5deg;translate:0 calc(var(--hp) * -34vh);
+  background:var(--lin);padding:8px 8px 10px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.mt-hero__photo img{width:100%;aspect-ratio:3 / 4;height:auto;object-fit:cover;object-position:38% 50%;display:block}
+body.mt-accueil .elementor .mt-hero__photo .widget-image-caption{font:italic 500 14px/1.2 var(--titre);color:var(--noyer);margin:6px 0 0}
+body.mt-accueil .elementor .e-con.mt-hero__contenu{position:absolute;z-index:3;left:var(--mx);right:var(--mx);bottom:clamp(40px,7vh,96px);width:auto;display:block;translate:0 calc(var(--hp) * -12vh);opacity:calc(1 - var(--hp) * 1.1)}
+body.mt-accueil .elementor .elementor-element.mt-hero__ligne{font:italic 500 clamp(20px,1.8vw,27px)/1.3 var(--titre);opacity:.92;margin:0 0 20px;max-width:30em}
+.mt-hero__contenu .elementor-heading-title{font-size:clamp(50px,min(8.6vw,14vh),152px);max-width:9.4em;text-wrap:balance}
+body.mt-accueil .elementor .e-con.mt-hero__bas{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:clamp(18px,min(4vw,3.6vh),56px)}
+body.mt-accueil .elementor .elementor-element.mt-hero__lead{max-width:34em;color:#e5dac9;font-size:18px}
+
+/* Feuilles : chacune recouvre la précédente, coins arrondis (classe « mt-feuille » sur un conteneur). */
+body.mt-accueil .elementor .e-con.mt-feuille{position:relative;z-index:2;border-radius:var(--r) var(--r) 0 0;margin-top:calc(var(--r) * -1);padding:calc(var(--sec) + var(--r)) var(--mx) var(--sec)}
+body.mt-accueil .elementor .e-con.mt-feuille.mt-premiere{margin-top:0}
+body.mt-accueil .elementor .e-con.mt-feuille.mt-derniere{border-radius:var(--r)}
+.mt-f-lin{background:var(--lin);color:var(--noyer)}
+.mt-f-noyer{background:var(--noyer);color:var(--lin)}
+.mt-f-sauge{background:var(--sauge-f);color:var(--lin)}
+.mt-f-noyer .mt-chapo,.mt-f-sauge .mt-chapo{color:#e5dac9}
+.mt-f-lin .mt-chapo{color:#6a5646}
+
+/* Titre de section : le grand titre à gauche, le chapeau à droite (classes « mt-tete-s », « mt-mots », « mt-chapo »). */
+body.mt-accueil .elementor .e-con.mt-tete-s{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(20px,3vw,48px);align-items:end;margin-bottom:var(--s-titre)}
+.mt-tete-s > .mt-mots{grid-column:1 / span 8}
+.mt-tete-s .elementor-heading-title{font-size:clamp(48px,8.4vw,150px)}
+body.mt-accueil .elementor .mt-tete-s > .mt-chapo{grid-column:9 / span 4;font-size:17.5px;max-width:28em;opacity:.86;padding-bottom:.6em}
+
+/* Scène 1, la fabrication : la bande sort de la fente pendant la lecture (version fixe par défaut). */
+.mt-stage-b{display:flex;flex-direction:column;align-items:center;margin-bottom:44px}
+body.mt-accueil .elementor .e-con.mt-stage-b::before{content:"";position:relative;z-index:3;display:block;inset:auto;width:min(290px,76vw);min-width:0;height:16px;border-radius:9px;background:var(--nuit);box-shadow:0 8px 20px rgba(0,0,0,.4);transition:none}
+body.mt-accueil .elementor .e-con.mt-sortie{position:relative;overflow:hidden;width:min(240px,64vw);height:460px;margin-top:-5px;flex:none}
+body.mt-accueil .elementor .e-con.mt-bande-s{height:100%;display:flex;flex-direction:column;gap:10px;padding:14px 14px 12px;background:var(--papier);box-shadow:0 22px 44px rgba(60,40,25,.28);
+  translate:0 calc((1 - var(--sp,1)) * -104%);rotate:calc((1 - var(--sp,1)) * -2.5deg)}
+body.mt-accueil .elementor .elementor-element.mt-cadre{flex:1 1 0;min-height:0;overflow:hidden;background:var(--lin-3)}
+.mt-cadre img{width:100%;height:100%;object-fit:cover;display:block}
+.mt-cadre:nth-child(2) img{object-position:30% 50%}
+.mt-cadre:nth-child(3) img{object-position:50% 40%}
+.mt-bande-s::after{content:"";flex:0 0 34px;background:url(assets/img/logo-noyer.svg) center / auto 28px no-repeat}
+body.mt-accueil .elementor .mt-fill .elementor-heading-title{font-size:clamp(38px,5.2vw,92px);line-height:1.04}
+body.mt-accueil .elementor .elementor-element.mt-fill{margin:0 0 clamp(26px,3vw,44px)}
+.mt-fw{opacity:1}
+html.mt-anime .mt-fw{opacity:.2;transition:opacity .25s linear}
+body.mt-accueil .elementor .mt-texte-b .mt-chapo{max-width:32em;color:#6a5646;font-size:18px}
+body.mt-accueil .elementor .mt-texte-b .elementor-widget-button{margin-top:var(--s-bloc)}
+
+html.mt-anime body.mt-accueil .elementor .e-con.mt-scene-bande{height:360vh;padding-top:0;padding-bottom:0}
+html.mt-anime body.mt-accueil .elementor .e-con.mt-pin{position:sticky;top:0;height:100vh;min-height:620px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(20px,3vw,48px);align-items:center;padding:var(--scene-haut) 0 var(--scene-bas)}
+html.mt-anime body.mt-accueil .elementor .e-con.mt-stage-b{grid-column:1 / span 5;height:100%;justify-content:flex-start;margin-bottom:0;padding-top:8px}
+html.mt-anime body.mt-accueil .elementor .e-con.mt-stage-b::before{width:min(360px,26vw);min-width:250px}
+html.mt-anime body.mt-accueil .elementor .e-con.mt-sortie{width:min(300px,22vw);min-width:210px;height:auto;flex:1;min-height:0}
+html.mt-anime body.mt-accueil .elementor .e-con.mt-texte-b{grid-column:6 / span 7}
+
+/* Scène 2, les formules : un éventail de cartes (code court [mf_formules]). */
+body.mt-accueil .elementor .elementor-element.mt-mention{margin-top:var(--s-bloc)}
+/* Ce que comprennent toutes les formules (widget Texte avec la classe « mt-inclus » : un titre h3, puis une liste). */
+body.mt-accueil .elementor .elementor-element.mt-inclus{margin-top:var(--s-bloc)}
+.mt-inclus h3{font:500 clamp(26px,2.5vw,36px)/1.1 var(--titre);color:var(--lin);margin:0 0 22px}
+.mt-inclus ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(18px,2.4vw,40px)}
+.mt-inclus li{border-top:1px solid rgba(243,237,228,.3);padding:16px 0 0;font-size:15.5px;line-height:1.45;color:#e5dac9}
+@media (max-width:1100px){.mt-inclus ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(18px,3vw,36px)}}
+@media (max-width:640px){.mt-inclus ul{grid-template-columns:1fr;gap:14px}}
+.mf-annonce{margin:0 auto;max-width:46em;text-align:center;color:#e5dac9;font-size:16px}
+.mf-eventail{margin:0 calc(-1 * var(--mx))}
+.mf-fan{position:relative;touch-action:pan-y;--cw:clamp(262px,23vw,350px)}
+.mf-fan__piste{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px var(--mx) 40px;scrollbar-width:none}
+.mf-fan__piste::-webkit-scrollbar{display:none}
+.mf-carte{flex:0 0 var(--cw);scroll-snap-align:center;position:relative;box-sizing:border-box;border-radius:24px;padding:30px 28px 28px;display:flex;flex-direction:column;
+  --fond:var(--lin);background:var(--fond);color:var(--noyer);box-shadow:0 34px 64px rgba(0,0,0,.4);user-select:none;-webkit-user-select:none}
+.mf-carte:nth-child(even){--fond:var(--lin-2)}
+.mf-carte.mf-carte--vedette{--fond:var(--sauge);color:var(--nuit)}
+.mf-carte.mf-carte--devis{--fond:var(--nuit);color:var(--lin);box-shadow:0 34px 64px rgba(0,0,0,.4),inset 0 0 0 1px rgba(243,237,228,.3)}
+.mf-carte__etiquette{font:italic 500 20px/1 var(--titre);opacity:.7}
+.mf-carte--vedette .mf-carte__etiquette{font-size:19px;opacity:1;margin-bottom:8px}
+.mf-carte h3{font:500 clamp(44px,4.2vw,62px)/.96 var(--titre);letter-spacing:-.015em;color:inherit;margin:26px 0 0}
+.mf-carte--vedette h3{margin-top:0}
+.mf-carte__prix{font:500 clamp(54px,5.4vw,84px)/1 var(--titre);margin:8px 0 0}
+.mf-carte__prix small{font-size:.46em;margin-left:4px}
+.mf-carte__prix--texte{font-size:clamp(40px,3.8vw,58px)}
+.mf-carte__avant{font:italic 500 18px/1 var(--titre);display:block;margin-bottom:4px}
+.mf-carte ul{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid currentColor}
+.mf-carte li{padding:12px 0;border-bottom:1px solid rgba(92,61,39,.28);font-size:16px}
+.mf-carte--vedette li{border-color:rgba(27,20,16,.28)}
+.mf-carte--devis li{border-color:rgba(243,237,228,.26)}
+.mf-carte__note{margin:auto 0 18px;padding-top:20px;font:italic 500 18px/1.3 var(--titre);opacity:.8}
+.mf-carte .mt-btn{margin-top:auto;align-self:flex-start}
+.mf-carte__note + .mt-btn{margin-top:0}
+/* Photo en tête de carte : elle se dissout dans la couleur de la carte, le texte repose toujours sur un fond uni. */
+.mf-carte__vignette{position:relative;height:clamp(120px,19vh,160px);margin:-30px -28px 16px;overflow:hidden;border-radius:24px 24px 0 0}
+.mf-carte__vignette::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,var(--fond) 100%)}
+.mf-carte__vignette img{width:100%;height:100%;object-fit:cover;display:block}
+.mf-carte--devis .mf-carte__vignette img{opacity:.66}
+.mf-carte__vignette + .mf-carte__etiquette{margin-top:-4px}
+.mf-eventail--js .mf-fan{cursor:grab}
+.mf-eventail--js .mf-fan.mf-fan--glisse{cursor:grabbing}
+.mf-eventail--js .mf-fan__piste{display:block;position:relative;height:clamp(580px,78vh,680px);margin:0 auto;padding:0;overflow:visible}
+.mf-eventail--js .mf-carte{position:absolute;left:50%;top:0;bottom:0;width:var(--cw);translate:-50% 0;transition:transform .8s var(--ease),filter .8s var(--ease)}
+.mf-eventail--js .mf-fan--glisse .mf-carte{transition:none}
+.mf-fan__cmd{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:clamp(30px,4vw,52px)}
+.mf-fan__cmd[hidden]{display:none}
+.mf-fan__fl{width:58px;height:58px;border-radius:50%;border:1px solid var(--lin);background:none;color:var(--lin);display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s}
+.mf-fan__fl:hover:not(:disabled){background:var(--lin);color:var(--noyer)}
+.mf-fan__fl:disabled{opacity:.3;cursor:default}
+.mf-fan__fl:is(:focus,:disabled:hover){background:none;color:var(--lin);border-color:var(--lin)}
+.mf-fan__fl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.mf-fan__compteur{font:500 22px/1 var(--titre);min-width:4em;text-align:center}
+
+/* Scène 3, retrait et retour : le trajet de la borne se dessine (version fixe par défaut : la liste des étapes). */
+body.mt-accueil .elementor .mt-pin-t .elementor-heading-title{font-size:clamp(42px,5.8vw,96px)}
+body.mt-accueil .elementor .mt-pin-t .mt-chapo{max-width:40em;color:#6a5646;font-size:18px;margin-top:var(--s-texte)}
+.mt-trajet-zone{display:none}
+.mt-chemin-fond{fill:none;stroke:var(--trait);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.mt-chemin{fill:none;stroke:var(--noyer);stroke-width:4;stroke-linecap:round}
+.mt-trajet-zone svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mt-stop{position:absolute;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:var(--lin);border:2px solid var(--trait);display:grid;place-items:center;font:500 22px/1 var(--titre);color:#9b836c;transition:background .5s,color .5s,border-color .5s,scale .5s var(--ease)}
+.mt-stop.passe{background:var(--noyer);border-color:var(--noyer);color:var(--lin)}
+.mt-stop.actif{scale:1.28;background:var(--sauge-f);border-color:var(--sauge-f);color:var(--lin)}
+.mt-stop em{position:absolute;left:50%;top:calc(100% + 12px);translate:-50% 0;font:500 clamp(17px,1.7vw,24px)/1.1 var(--titre);font-style:normal;white-space:nowrap;color:#8d7560;text-shadow:0 0 8px var(--lin),0 0 8px var(--lin),0 0 3px var(--lin);transition:color .5s}
+.mt-stop.passe em,.mt-stop.actif em{color:var(--noyer)}
+.mt-etape-txt{display:none;max-width:34em;min-height:5.5em}
+.mt-etape-txt h3{font-size:clamp(30px,3vw,46px);color:var(--noyer);margin:0}
+.mt-etape-txt p{margin:10px 0 0;color:#6a5646}
+.mt-etape-txt.on{animation:mt-entre .7s var(--ease)}
+@keyframes mt-entre{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+body.mt-accueil .elementor .elementor-element.mt-etapes{margin-top:var(--s-bloc)}
+.mt-etapes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,48px);counter-reset:et}
+.mt-etapes li{border-top:1px solid var(--trait);padding:22px 0 30px;counter-increment:et}
+.mt-etapes strong{display:block;font:500 clamp(26px,2.4vw,34px)/1.1 var(--titre);color:var(--noyer)}
+.mt-etapes strong::before{content:counter(et) ".";font:italic 500 20px/1 var(--titre);color:var(--sauge-f);display:block;margin-bottom:10px}
+.mt-etapes li p{margin-top:8px;color:#6a5646;max-width:26em}
+
+html.mt-anime body.mt-accueil .elementor .e-con.mt-scene-trajet{height:560vh;padding-top:0;padding-bottom:0}
+html.mt-anime body.mt-accueil .elementor .e-con.mt-pin-t{position:sticky;top:0;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px);padding:var(--scene-haut) 0 var(--scene-bas)}
+html.mt-anime body.mt-accueil .elementor .mt-pin-t .mt-chapo{margin-top:0}
+html.mt-anime .mt-trajet-zone{display:block;position:relative;width:min(100%,1180px,calc((100vh - 500px) * 2.727));aspect-ratio:1200 / 440;margin:0 auto}
+html.mt-anime .mt-etape-txt{display:block}
+html.mt-anime body.mt-accueil .elementor .elementor-element.mt-etapes{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+/* Barre d'administration WordPress (visible seulement pour les comptes connectés) : on la décompte pour que le titre ne passe pas dessous. */
+html.mt-anime body.admin-bar.mt-accueil .elementor .e-con:is(.mt-pin,.mt-pin-t){padding-top:calc(var(--scene-haut) + 32px)}
+/* Fenêtre peu haute (portable, fenêtre réduite) : le texte passe à gauche, le trajet à droite, pour que rien ne se chevauche. */
+@media (min-width:900px) and (max-height:780px){
+  html.mt-anime body.mt-accueil .elementor .e-con.mt-pin-t{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:clamp(28px,4vw,64px);row-gap:14px;align-content:center;padding-bottom:var(--scene-bas)}
+  html.mt-anime body.mt-accueil .elementor .mt-pin-t .elementor-heading-title{font-size:clamp(36px,4.4vw,68px)}
+  html.mt-anime body.mt-accueil .elementor .mt-pin-t .mt-chapo{font-size:16px;grid-column:1;grid-row:2}
+  html.mt-anime body.mt-accueil .elementor .mt-pin-t .elementor-widget-heading{grid-column:1;grid-row:1}
+  html.mt-anime .mt-trajet-zone{grid-column:2;grid-row:1 / span 3;align-self:center;width:100%;margin:0 0 40px}
+  html.mt-anime .mt-etape-txt{grid-column:1;grid-row:3;align-self:start;margin-top:10px}
+  .mt-etape-txt h3{font-size:clamp(26px,2.6vw,36px)}
+}
+
+/* Options : la photo s'ouvre en plein cadre au défilement, puis une ligne par option (code court [mf_options]). */
+/* Pleine largeur : Elementor limite un widget à la largeur de son conteneur, d'où width et max-width. */
+body.mt-accueil .elementor .elementor-element.mt-ouvre{--cp:1;width:calc(100% + 2 * var(--mx));max-width:none;margin-inline:calc(-1 * var(--mx))}
+.mt-ouvre img{display:block;width:100%;height:min(80vh,760px);object-fit:cover;object-position:50% 42%;
+  clip-path:inset(calc((1 - var(--cp)) * 24%) calc((1 - var(--cp)) * 32%) calc((1 - var(--cp)) * 24%) calc((1 - var(--cp)) * 32%) round 22px)}
+body.mt-accueil .elementor .mt-ouvre .widget-image-caption{font:italic 500 16px/1.4 var(--titre);color:#e5dac9;margin:12px var(--mx) 0;opacity:.85}
+.mf-options{list-style:none;margin:var(--s-titre) 0 0;padding:0;border-top:1px solid rgba(243,237,228,.55)}
+.mf-option{display:grid;grid-template-columns:1fr auto;column-gap:30px;align-items:baseline;padding:var(--s-ligne) 0;border-bottom:1px solid rgba(243,237,228,.25);transition:padding-left .6s var(--ease)}
+.mf-option:hover{padding-left:clamp(12px,2vw,32px)}
+.mf-option__nom{font:500 clamp(30px,4.4vw,72px)/1.02 var(--titre)}
+.mf-option__prix{font:500 clamp(26px,3.4vw,54px)/1 var(--titre);white-space:nowrap}
+.mf-option__texte{grid-column:1;margin:8px 0 0;max-width:36em;color:#e0d6c5;font-size:16px}
+
+/* Zones : la carte du Doubs et de la Haute-Saône (code court [mf_carte], classes mf-geo). Sans ville connue de la carte, le code court [mf_zones] affiche une ligne par ville. */
+.mf-zones{list-style:none;margin:0;padding:0}
+.mf-zones li{position:relative;border-top:1px solid rgba(243,237,228,.55);padding:var(--s-ligne) 0;display:flex;align-items:baseline;justify-content:space-between;gap:30px;transition:padding-left .6s var(--ease)}
+.mf-zones li:hover{padding-left:clamp(12px,2vw,32px)}
+.mf-zones li:last-child{border-bottom:1px solid rgba(243,237,228,.25)}
+.mf-zones b{display:block;font:500 clamp(30px,4.4vw,72px)/1.02 var(--titre);letter-spacing:-.012em;transition:color .5s}
+.mf-zones li:hover b{color:var(--sauge)}
+.mf-zones span{font-size:15.5px;color:#e0d6c5;text-align:right;max-width:13em;flex:0 0 auto}
+body.mt-accueil .elementor .elementor-element.mt-reste{margin-top:var(--s-bloc);max-width:38em;color:#e0d6c5}
+.mf-geo__grille{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:start}
+.mf-geo__infos{position:sticky;top:clamp(40px,10vh,110px)}
+.mf-geo__panneau{border-top:1px solid rgba(243,237,228,.5);padding:22px 0 26px;min-height:200px}
+.mf-geo p{margin:0}
+.mf-geo__nom{font:500 clamp(36px,3.8vw,60px)/1 var(--titre);color:var(--lin);margin-bottom:14px;transition:color .5s}
+.mf-geo__panneau.retrait .mf-geo__nom{color:#c9d4bd}
+.mf-geo__ligne{font:500 18px/1.4 var(--texte);color:var(--lin);margin-bottom:6px}
+.mf-geo__texte{max-width:25em;color:#e0d6c5;font-size:16px}
+.mf-geo__legende{list-style:none;margin:0;padding:16px 0 0;border-top:1px solid rgba(243,237,228,.25);display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:#e0d6c5}
+.mf-geo__legende li{display:flex;align-items:center;gap:10px}
+.mf-geo .cle{display:inline-block;width:13px;height:13px;border-radius:50%;flex:0 0 auto}
+.mf-geo .cle.retrait{background:var(--sauge)}
+.mf-geo .cle.devis{border:1.5px solid var(--lin)}
+.mf-geo__fig{margin:0;position:relative}
+.mf-geo__svg{display:block;width:100%;height:auto;max-height:88vh;overflow:visible}
+.mf-geo__fig figcaption{font-size:13px;color:#cbbfab;margin-top:6px;text-align:right}
+.mf-geo .s-toucher{display:none}
+@media (hover:none){.mf-geo .s-souris{display:none}.mf-geo .s-toucher{display:inline}}
+.mf-geo__villes{list-style:none;margin:var(--s-bloc) 0 0;padding:18px 0 0;border-top:1px solid rgba(243,237,228,.25);display:flex;flex-wrap:wrap;gap:6px 0;font-size:15px;color:#e0d6c5}
+.mf-geo__villes li:not(:last-child)::after{content:"/";margin:0 14px;opacity:.5}
+
+.mf-deps path{fill:rgba(243,237,228,.07);stroke:rgba(243,237,228,.5);stroke-width:1.5;stroke-linejoin:round}
+.mf-dep-nom{font:500 20px var(--texte);letter-spacing:.34em;fill:var(--lin);fill-opacity:.4;text-anchor:middle}
+
+.mf-lien{fill:none;stroke:var(--lin);stroke-opacity:.4;stroke-width:1.3;stroke-linecap:round;transition:stroke-opacity .4s,stroke-width .4s}
+.mf-lien.vers{stroke-opacity:.95;stroke-width:2}
+.mf-lien.axe{stroke:var(--sauge);stroke-opacity:1;stroke-width:3.6}
+
+.mf-pt{cursor:pointer;outline:none}
+.mf-pt .zone{fill:transparent}
+.mf-pt .d{fill:var(--lin);transition:fill .3s}
+.mf-pt.retrait .d{fill:var(--sauge)}
+.mf-pt .halo{fill:none;stroke:var(--lin);stroke-opacity:.3;stroke-width:1;transform-box:fill-box;transform-origin:center;transition:scale .5s var(--ease),stroke-opacity .4s}
+.mf-pt.retrait .halo{stroke:var(--sauge);stroke-opacity:.7}
+.mf-pt .nom{font:400 22px var(--texte);fill:#e0d6c5;transition:fill .3s;paint-order:stroke;stroke:#664a35;stroke-width:7px;stroke-linejoin:round;stroke-opacity:.9}
+.mf-pt.grande .nom{font:500 40px var(--titre);fill:var(--lin)}
+.mf-pt:hover .halo,.mf-pt.actif .halo,.mf-pt:focus-visible .halo{scale:1.55;stroke-opacity:1}
+.mf-pt:hover .nom,.mf-pt.actif .nom,.mf-pt:focus-visible .nom{fill:#fff}
+.mf-pt.retrait.actif .d,.mf-pt.retrait:hover .d{fill:#c9d4bd}
+.mf-pt:focus-visible .halo{stroke:var(--sauge);stroke-width:2}
+
+/* Apparition : seulement quand le script a démarré ; sans lui, tout est visible */
+.mf-geo--anim .mf-lien{stroke-dasharray:1;stroke-dashoffset:1}
+.mf-geo--anim .mf-pt{opacity:0;transition:opacity .7s var(--ease)}
+.mf-geo--anim .mf-pt.on{opacity:1}
+.mf-geo--anim .mf-dep-nom{opacity:0;transition:opacity .9s .3s}
+.mf-geo--anim.dessinee .mf-dep-nom{opacity:1}
+
+/* Questions fréquentes (code court [mf_faq]) */
+.mf-faq details{border-top:1px solid var(--trait)}
+.mf-faq details:last-child{border-bottom:1px solid var(--trait)}
+.mf-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:var(--s-ligne-q) 0;font:500 clamp(22px,2vw,27px)/1.2 var(--titre);color:var(--noyer)}
+.mf-faq summary::-webkit-details-marker{display:none}
+.mf-faq summary::after{content:"";flex:0 0 16px;height:16px;background:linear-gradient(var(--noyer),var(--noyer)) center / 100% 1.5px no-repeat,linear-gradient(var(--noyer),var(--noyer)) center / 1.5px 100% no-repeat;transition:transform .5s var(--ease)}
+.mf-faq details[open] summary::after{transform:rotate(45deg)}
+.mf-faq details p{margin:0;padding:0 0 var(--s-ligne-q);max-width:36em;color:#6a5646;font-size:17px}
+body.mt-accueil .elementor .mt-bloc-q .elementor-heading-title{font-size:clamp(44px,4.8vw,66px)}
+body.mt-accueil .elementor .mt-bloc-q .mt-mots{margin-bottom:var(--s-bloc)}
+
+/* Demande de devis : titre et coordonnées à gauche, formulaire à droite (code court [mf_devis]). */
+body.mt-accueil .elementor .e-con.mt-devis-k{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(20px,3vw,48px);row-gap:40px;align-items:start;margin-top:var(--sec)}
+.mt-devis-k > .mt-t{grid-column:1 / span 5}
+.mt-devis-k > .mt-formulaire{grid-column:7 / span 6}
+body.mt-accueil .elementor .mt-t .elementor-heading-title{font-size:clamp(48px,7.4vw,130px)}
+body.mt-accueil .elementor .mt-t .mt-chapo{margin-top:var(--s-texte);max-width:24em}
+body.mt-accueil .elementor .elementor-element.mt-coord{margin-top:var(--s-bloc)}
+.mt-coord p{margin:0 0 8px}
+.mt-coord a{display:block;width:fit-content;margin:0 0 10px;font:500 clamp(22px,2vw,30px)/1.2 var(--titre);color:var(--noyer);text-decoration:none;border-bottom:1px solid var(--trait);padding-bottom:3px}
+.mt-coord a:hover{border-bottom-color:var(--noyer)}
+.mf-devis__champs{display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(20px,3vw,40px)}
+.mf-devis__large{grid-column:1 / -1}
+.mf-devis label{display:block;font-size:13.5px;letter-spacing:.04em;color:#7a6652;margin-bottom:4px}
+.mf-devis input:not([type=checkbox]),.mf-devis select,.mf-devis textarea{width:100%;box-sizing:border-box;font:400 18px/1.4 var(--texte);color:var(--nuit);background:transparent;border:0;border-bottom:1px solid var(--trait);border-radius:0;padding:10px 0;transition:border-color .3s}
+/* Champ actif : le trait du bas se renforce d un pixel (sans bouger la mise en page) et son intitule prend la couleur du noyer. Le thème parent ajoute un cadre blanc, retiré ici. */
+.mf-devis :is(input,select,textarea):not([type=checkbox]):focus{outline:0;box-shadow:0 1px 0 var(--noyer);border-bottom-color:var(--noyer);background:transparent}
+.mf-devis :is(input,select,textarea):not([type=checkbox]):focus-visible{outline:0}
+.mf-devis__champs>div:focus-within label{color:var(--noyer)}
+.mf-devis label{transition:color .3s}
+.mf-devis input[type=checkbox]:focus-visible{outline:2px solid var(--noyer);outline-offset:3px;box-shadow:none}
+.mf-devis textarea{min-height:100px;resize:vertical}
+.mf-devis__piege{position:absolute;left:-9999px;height:0;overflow:hidden}
+.mf-devis__accord{margin:26px 0 0}
+.mf-devis__accord label{display:flex;gap:10px;align-items:flex-start;font-size:15px;letter-spacing:0;color:#6a5646}
+.mf-devis__accord input{margin-top:4px;accent-color:var(--noyer)}
+.mf-devis__envoi{margin:30px 0 0}
+.mf-devis__mention{font-size:14px;color:#7a6652;margin:14px 0 0}
+.mf-devis-message{padding:16px 18px;background:var(--sauge-f);color:var(--lin);border-radius:3px;margin:0 0 24px}
+.mf-devis-message--erreur{background:#7a2e1f}
+
+/* Photos des réalisations (code court [mf_photos]) : un seul traitement, brun noyer et lin. */
+.mf-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.mf-photos figure{margin:0;position:relative;overflow:hidden;background:var(--lin);isolation:isolate}
+.mf-photos img{width:100%;height:260px;object-fit:cover;display:block;filter:grayscale(1) contrast(1.08) brightness(1.05);mix-blend-mode:multiply}
+.mf-photos figure::after{content:"";position:absolute;inset:0;background:var(--noyer);mix-blend-mode:lighten;pointer-events:none}
+.mf-photos figcaption{font-size:13.5px;color:#6b5a4b;margin-top:6px}
+
+/* Pied de page : sur l'accueil, il se découvre quand la dernière feuille s'écarte (ordinateur). */
+.mt-pied{position:relative;background:var(--nuit);color:#b9a98f;padding:clamp(40px,5vw,72px) var(--mx) 34px;display:flex;flex-direction:column;justify-content:space-between;gap:34px;font-size:14.5px;line-height:1.55}
+body.mt-accueil .mt-pied{position:fixed;left:0;right:0;bottom:0;z-index:0;height:var(--fh);gap:0}
+.mt-pied__haut{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.mt-pied__mot{font:500 clamp(48px,9.6vw,150px)/.9 var(--titre);color:var(--lin);letter-spacing:-.025em;margin:0}
+.mt-pied__slogan{font:italic 500 clamp(19px,1.9vw,29px)/1.2 var(--titre);color:var(--sauge);margin:clamp(10px,1.4vw,20px) 0 0}
+.mt-pied__cols{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:start;gap:28px 40px;border-top:1px solid #3a2d22;padding-top:clamp(22px,2.6vw,36px)}
+.mt-pied__t{margin:0 0 14px;font:500 12px/1 var(--texte);letter-spacing:.22em;text-transform:uppercase;color:var(--sauge)}
+.mt-pied__liste{list-style:none;margin:0;padding:0;display:grid;gap:7px;max-width:21em}
+.mt-pied__fin{opacity:.8}
+.mt-pied a,.mt-pied a:is(:hover,:focus,:active,:visited){color:var(--lin)}
+.mt-pied a{text-decoration:none}
+.mt-pied__liste a,.mt-pied__bas a{background:linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--ease)}
+.mt-pied__liste a:is(:hover,:focus-visible),.mt-pied__bas a:is(:hover,:focus-visible){background-size:100% 1px}
+.mt-pied__reseaux{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.mt-pied__reseaux a{display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(243,237,228,.35);border-radius:50%;transition:background-color .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease)}
+.mt-pied__reseaux svg{width:21px;height:21px}
+.mt-pied__reseaux a:is(:hover,:focus-visible),.mt-pied__reseaux a:is(:hover,:focus-visible):visited{background:var(--lin);border-color:var(--lin);color:var(--noyer)}
+.mt-pied__bas{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;border-top:1px solid #3a2d22;padding-top:16px;font-size:13px;opacity:.9}
+/* ---------------------------------------------------------------------------
+   Tablette et mobile : pas de scènes épinglées, les états finaux s'affichent
+   --------------------------------------------------------------------------- */
+@media (max-width:899px){
+  :root{--r:26px;--entete:70px;--fh:680px}
+  .mt-tete{grid-template-columns:1fr auto}
+  .mt-tete nav{display:none}
+  .mt-tete__logo img{height:50px}
+  .mt-btn .long{display:none}
+  .mt-btn .court{display:inline}
+  .mt-btn--grand{--pad:4px;--puce:36px;--pl:22px;--gap:14px;--fs:15px}
+  body.mt-accueil .elementor .e-con.mt-hero__contenu{bottom:46px}
+  /* Le titre se pose sur la photo : on assombrit le bas pour qu'il reste lisible quelle que soit la photo. */
+  body.mt-accueil .elementor .e-con.mt-hero::before{background:linear-gradient(180deg,rgba(27,20,16,.6) 0%,rgba(27,20,16,.12) 22%,rgba(27,20,16,.55) 42%,rgba(27,20,16,.88) 100%)}
+  /* Zones de toucher : au moins 40 px de haut pour les liens du pied de page et des coordonnées. */
+  .mt-pied__liste a,.mt-pied__bas a{display:inline-flex;align-items:center;min-height:40px;padding-bottom:0}
+  .mt-pied__liste{gap:0}
+  .mt-devis-k .mt-t a{display:inline-block;padding:9px 0}
+  body.mt-accueil .elementor .e-con.mt-hero__bas{flex-direction:column;align-items:flex-start;gap:26px}
+  body.mt-accueil .elementor .elementor-element.mt-hero__photo{display:none}
+  body.mt-accueil .elementor .e-con.mt-tete-s,body.mt-accueil .elementor .e-con.mt-devis-k{grid-template-columns:1fr}
+  .mt-tete-s > .mt-mots,body.mt-accueil .elementor .mt-tete-s > .mt-chapo,.mt-devis-k > .mt-t,.mt-devis-k > .mt-formulaire{grid-column:1}
+  body.mt-accueil .elementor .mt-tete-s > .mt-chapo{margin-top:var(--s-texte)}
+  .mt-etapes ol{grid-template-columns:1fr}
+  .mf-fan{--cw:min(74vw,330px)}
+  .mf-eventail--js .mf-fan__piste{height:640px}
+  .mf-zones span{display:none}
+  .mf-geo__grille{grid-template-columns:1fr;gap:26px}
+  .mf-geo__fig{grid-row:1}
+  .mf-geo__infos{grid-row:2;position:static}
+  .mf-geo__panneau{min-height:0}
+  .mf-pt:not(.grande) .nom,.mf-dep-nom{display:none}
+  .mf-pt.grande .nom{font-size:50px}
+  .mf-pt .d{scale:1.5;transform-box:fill-box;transform-origin:center}
+  .mt-ouvre img{height:56vh}
+  .mf-devis__champs{grid-template-columns:1fr}
+  body.mt-accueil .mt-pied{position:relative;height:auto;gap:30px}
+  body.mt-accueil main#content{margin-bottom:0}
+  .mt-pied__haut{flex-direction:column;align-items:flex-start;gap:26px}
+  .mt-pied__cols{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mt-rideau{display:none!important}
+  .mt-mot-i{transform:none!important;transition:none!important}
+  body.mt-accueil .elementor .e-con.mt-hero::after{animation:none}
+  .mt-fw{opacity:1!important}
+  .mf-carte,.mf-eventail--js .mf-carte{transition:none}
+  .mt-etape-txt.on{animation:none}
+  :is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button),
+  :is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button)::before,
+  :is(a.mt-btn,button.mt-btn,.elementor-widget-button.mt-btn a.elementor-button)::after{transition:none!important}
+}
+
+/* Pop-up de l'offre de lancement (accueil seulement, une fois par visite).
+   Deux panneaux : le chiffre de l'offre sur fond noyer, le texte et les boutons sur fond lin. */
+.mt-pop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+.mt-pop[hidden]{display:none}
+.mt-pop.ouvert{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+.mt-pop__voile{position:absolute;inset:0;background:rgba(27,20,16,.5);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.mt-pop__boite{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);width:min(100%,800px);background:var(--lin);color:var(--encre);border-radius:22px;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.12),0 40px 100px -20px rgba(0,0,0,.55);opacity:0;translate:0 26px;transition:opacity .9s var(--ease) .1s,translate 1.1s var(--ease) .1s;outline:none}
+.mt-pop.ouvert .mt-pop__boite{opacity:1;translate:0 0}
+.mt-pop__cote{position:relative;background:var(--noyer);color:var(--lin);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(28px,3.4vw,44px);min-height:100%}
+.mt-pop__cote::before{content:"";position:absolute;inset:12px;border:1px solid rgba(243,237,228,.22);border-radius:12px;pointer-events:none}
+.mt-pop__chiffre{display:block;font:500 clamp(84px,11vw,132px)/.85 var(--titre);font-variant-numeric:lining-nums;letter-spacing:-.03em;margin-top:auto;margin-bottom:auto;opacity:0;scale:.96;transition:opacity 1.1s var(--ease) .45s,scale 1.4s var(--ease) .45s}
+.mt-pop__chiffre small{font-size:.42em;margin-left:.08em;letter-spacing:0;vertical-align:.95em}
+.mt-pop__mono{width:clamp(44px,5vw,62px);height:auto;opacity:.55;align-self:flex-start;margin-top:22px}
+.mt-pop.ouvert .mt-pop__chiffre{opacity:1;scale:1}
+.mt-pop__corps{position:relative;padding:clamp(34px,4vw,52px) clamp(28px,3.6vw,48px) clamp(30px,3.6vw,44px)}
+.mt-pop__corps > :not(.mt-pop__x){opacity:0;translate:0 12px;transition:opacity .9s var(--ease),translate 1s var(--ease)}
+.mt-pop.ouvert .mt-pop__corps > :not(.mt-pop__x){opacity:1;translate:0 0}
+.mt-pop.ouvert .mt-pop__titre{transition-delay:.35s}
+.mt-pop.ouvert .mt-pop__texte{transition-delay:.5s}
+.mt-pop.ouvert .mt-pop__actions{transition-delay:.65s}
+.mt-pop__titre{font:500 clamp(34px,3.6vw,46px)/1.04 var(--titre);color:var(--noyer);margin:0 34px 22px 0;letter-spacing:-.01em}
+.mt-pop__titre::after{content:"";display:block;width:44px;height:1px;background:var(--noyer);opacity:.45;margin-top:22px}
+.mt-pop__texte{margin:0;font-size:15.5px;line-height:1.7;color:#55453a;max-width:29em}
+.mt-pop__actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px}
+.mt-pop__plus-tard{position:relative;background:none;border:0;padding:6px 0;font:inherit;font-size:14.5px;letter-spacing:.02em;color:#7a6756;cursor:pointer;transition:color .5s var(--ease)}
+.mt-pop__plus-tard::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+/* Le thème parent colore tous les boutons en rose au survol et au focus : on le neutralise pour les boutons du site. */
+.mt-pop__plus-tard:is(:hover,:focus,:focus-visible){background:none;border:0;color:var(--noyer)}
+.mt-pop__plus-tard:hover::after,.mt-pop__plus-tard:focus-visible::after{transform:scaleX(1)}
+.mt-pop__x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:none;color:var(--noyer);cursor:pointer;opacity:.7;transition:opacity .4s}
+.mt-pop__x:is(:hover,:focus,:focus-visible){background:none;border:0;color:var(--noyer);opacity:1}
+.mt-pop__x i{position:absolute;left:14px;top:21.5px;width:16px;height:1px;background:currentColor;transition:rotate .6s var(--ease)}
+.mt-pop__x i:first-child{rotate:45deg}
+.mt-pop__x i:last-child{rotate:-45deg}
+.mt-pop__x:hover i:first-child,.mt-pop__x:focus-visible i:first-child{rotate:135deg}
+.mt-pop__x:hover i:last-child,.mt-pop__x:focus-visible i:last-child{rotate:45deg}
+.mt-pop button:focus-visible,.mt-pop a:focus-visible{outline:2px solid var(--sauge-f);outline-offset:3px}
+html.mt-pop-ouvert{overflow:hidden;scrollbar-gutter:stable}
+@media (max-width:899px){
+  /* Sur téléphone : une carte posée en bas, le chiffre en bandeau, et la page reste utilisable derrière. */
+  .mt-pop{place-items:end center;padding:12px}
+  .mt-pop__voile{background:rgba(27,20,16,.32);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mt-pop__boite{grid-template-columns:1fr;border-radius:20px}
+  .mt-pop__cote{flex-direction:row;align-items:center;justify-content:space-between;padding:18px 24px;min-height:0}
+  .mt-pop__cote::before{inset:8px;border-radius:12px}
+  .mt-pop__chiffre{font-size:64px;margin:0}
+  .mt-pop__mono{margin:0;align-self:center;width:44px}
+  .mt-pop__corps{padding:26px 24px 24px}
+  .mt-pop__titre{font-size:30px;margin-bottom:16px}
+  .mt-pop__titre::after{margin-top:16px}
+  .mt-pop__texte{font-size:15px;line-height:1.6}
+  .mt-pop__actions{margin-top:22px}
+  .mt-pop__x{top:8px;right:8px;color:var(--noyer)}
+}
+@media (prefers-reduced-motion:reduce){
+  .mt-pop,.mt-pop__boite,.mt-pop__chiffre,.mt-pop__corps > :not(.mt-pop__x),.mt-pop__x i,.mt-pop__plus-tard::after{transition:none!important}
+}
+
+/* Page 404 */
+.mt-404{max-width:var(--max,1100px);margin:0 auto;padding-left:var(--mx);padding-right:var(--mx);padding-bottom:var(--sec);min-height:70vh;color:var(--noyer)}
+.mt-404__code{font:500 12px/1 var(--texte);letter-spacing:.22em;text-transform:uppercase;margin:clamp(56px,10vw,140px) 0 22px;opacity:.7}
+.mt-404 h1{font:500 clamp(44px,6vw,92px)/1 var(--titre);letter-spacing:-.015em;margin:0 0 var(--s-texte)}
+.mt-404 p{max-width:34em;font-size:18px;line-height:1.6}
+.mt-404__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:var(--s-bloc)}
+
+/* Reprises de règles du thème parent, dont l'accueil ne charge plus la feuille : lien d'évitement visible au clavier, légendes d'images. */
+.screen-reader-text:focus{position:fixed!important;top:12px;left:12px;z-index:100000;width:auto;height:auto;clip:auto!important;clip-path:none;padding:12px 22px;border-radius:999px;background:var(--nuit);color:var(--lin);font:500 15px/1.2 var(--texte);text-decoration:none;box-shadow:0 0 0 1px rgba(243,237,228,.35)}
+.wp-caption{max-width:100%}
+.wp-caption img{display:block;margin-inline:auto}

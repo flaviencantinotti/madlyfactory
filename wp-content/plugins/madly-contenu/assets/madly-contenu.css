@@ -1,0 +1,4 @@
+/* La mise en forme des contenus (formules, options, questions, villes, formulaire) est dans le thème Madly Factory.
+   Ici, seulement ce qui doit rester vrai même sans le thème. */
+.mf-devis__piege { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+.mf-faq summary { cursor: pointer; }
